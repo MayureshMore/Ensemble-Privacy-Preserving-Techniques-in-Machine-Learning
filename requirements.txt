@@ -1,0 +1,18 @@
+# Ensemble Privacy-Preserving ML — dependencies
+# Python 3.10+ (developed/tested on 3.12). The paper's 3.8 stack is EOL.
+#
+# Heavy deps (torch/torchvision/numpy/pandas/...) are typically already present
+# in a scientific Python (Anaconda) install. opacus and tenseal are the two
+# additions needed for this project.
+
+torch>=2.2
+torchvision>=0.17
+opacus>=1.5
+tenseal>=0.3.15
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+matplotlib>=3.7
+seaborn>=0.12
+PyYAML>=6.0
+tqdm>=4.65

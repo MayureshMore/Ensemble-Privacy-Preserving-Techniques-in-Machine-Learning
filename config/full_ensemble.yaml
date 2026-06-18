@@ -1,0 +1,44 @@
+name: full_ensemble
+description: >
+  Full ensemble: FL + DP + HE + MPC. Client updates are additively secret-shared
+  across MPC parties; each party's aggregate is CKKS-encrypted and homomorphically
+  summed, then decrypted — so neither individual client updates nor party sums are
+  ever revealed in the clear to the aggregator.
+seed: 42
+
+data:
+  dataset: cifar10
+  root: ./data
+  num_clients: 10
+  partition: iid
+  dirichlet_alpha: 0.5
+  subset_per_client: null
+
+fl:
+  rounds: 30
+  fraction: 1.0
+  local_epochs: 1
+  batch_size: 64
+  lr: 0.05
+  momentum: 0.9
+
+model:
+  name: cnn
+  num_classes: 10
+
+dp:
+  enabled: true
+  noise_multiplier: 0.6
+  max_grad_norm: 1.0
+  target_delta: 1.0e-5
+
+he:
+  enabled: true
+  poly_modulus_degree: 8192
+  scale_bits: 40
+
+mpc:
+  enabled: true
+  num_parties: 3
+
+device: auto

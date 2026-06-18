@@ -1,0 +1,40 @@
+name: basic_fl
+description: Federated learning only, no privacy mechanisms.
+seed: 42
+
+data:
+  dataset: cifar10
+  root: ./data
+  num_clients: 10
+  partition: iid          # iid | dirichlet
+  dirichlet_alpha: 0.5
+  subset_per_client: null # cap samples/client (used by --quick)
+
+fl:
+  rounds: 30
+  fraction: 1.0           # fraction of clients sampled per round
+  local_epochs: 1
+  batch_size: 64
+  lr: 0.05
+  momentum: 0.9
+
+model:
+  name: cnn
+  num_classes: 10
+
+dp:
+  enabled: false
+  noise_multiplier: 1.0
+  max_grad_norm: 1.0
+  target_delta: 1.0e-5
+
+he:
+  enabled: false
+  poly_modulus_degree: 8192
+  scale_bits: 40
+
+mpc:
+  enabled: false
+  num_parties: 3
+
+device: auto              # auto | cpu | mps | cuda

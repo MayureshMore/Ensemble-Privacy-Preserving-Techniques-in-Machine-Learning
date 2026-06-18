@@ -1,0 +1,9 @@
+name: fl_adaptive_dp
+description: FL + adaptive DP (decaying noise, paper V.B.2) with an enforced privacy budget (Algorithm 4).
+
+dp:
+  enabled: true
+  noise_multiplier: 1.0
+  adaptive: true            # noise_multiplier *= noise_decay**(round-1)
+  noise_decay: 0.95
+  epsilon_budget: 8.0       # a client stops participating once its measured epsilon reaches 8.0

@@ -1,0 +1,22 @@
+name: fl_dp_laplace
+description: FL + differential privacy using the Laplace mechanism (paper Eq. 3).
+
+# Only the keys that differ from defaults are needed (configs deep-merge over DEFAULTS).
+#
+# Operating point (tuned). The Laplace mechanism adds Laplace(0, lambda) noise to the
+# clipped update delta, with lambda = sensitivity / epsilon (per round). The model is a
+# ~57k-parameter vector, so a *single* L1-budgeted release is fundamentally hard: keeping
+# the per-coordinate noise scale lambda small enough to learn (lambda ~= 0.02, ~96% of the
+# no-DP utility in an empirical sweep) forces a very large per-round epsilon. This exposes
+# the well-known fact that L1/Laplace output-perturbation scales as epsilon ~ d in the
+# dimension d, so usable utility in high dimensions implies an enormous epsilon (here the
+# cumulative epsilon over 30 rounds is ~9x10^5 -- essentially no formal guarantee). This is
+# precisely why the rigorous core of this study uses Gaussian DP-SGD (mechanism: gaussian),
+# which achieves usable accuracy at epsilon ~= 15 via per-sample clipping, subsampling
+# amplification, and RDP composition. The Laplace path is provided to demonstrate Eq. 3 and
+# this contrast, not as a recommended private configuration.
+dp:
+  enabled: true
+  mechanism: laplace          # Laplace output-perturbation instead of Gaussian DP-SGD
+  laplace_sensitivity: 600.0  # L1 clip on the update delta (gentle: natural L1 ~= 536)
+  laplace_epsilon: 30000.0    # per-round epsilon => lambda = 600/30000 = 0.02 (usable utility)

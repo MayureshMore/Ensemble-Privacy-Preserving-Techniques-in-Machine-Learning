@@ -1,0 +1,11 @@
+name: fl_compressed
+description: FL + DP (low noise) + top-k update compression (paper Eq. 2, communication efficiency).
+
+dp:
+  enabled: true
+  noise_multiplier: 0.6
+fl:
+  compression:
+    enabled: true
+    method: topk
+    keep_ratio: 0.1         # transmit only the largest 10% of update entries

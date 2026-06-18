@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets (downloaded on first run) & generated experiment artifacts
+data/
+results/
+*.pt
+*.ckpt
+*.log
+
+# Knowledge-graph output & local agent/editor config
+graphify-out/
+.claude/
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

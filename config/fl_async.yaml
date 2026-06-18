@@ -1,0 +1,9 @@
+name: fl_async
+description: FL with asynchronous staleness-weighted updates (paper Algorithm 3, FedAsync style).
+
+# Asynchronous mixing is a plaintext FL optimization, so HE/MPC secure aggregation
+# is left off for this configuration.
+fl:
+  async_updates: true
+  async_alpha: 0.6
+  async_staleness_max: 4
